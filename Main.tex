@@ -1,4 +1,3 @@
-
 \documentclass[a4paper, 12pt]{report}
 \usepackage{graphicx} % Required for inserting images
 \usepackage{listings}
@@ -17,7 +16,7 @@
 \usepackage{fontspec}
 \usepackage{caption}
 \usepackage{dnaseq}
-\usepackage[protrusion=true, expansion=false, tracking=true]{microtype}
+\usepackage[protrusion=true, expansion=false, tracking=true, nopatch=footnote]{microtype}
 \setmainfont{Arial}[
   Path = C:/Windows/Fonts/,
   UprightFont = *,
@@ -95,7 +94,7 @@
   list/template = booktabs-longtable, 
   first-style = long-short}  % beim ersten Auftreten: "Langform (KURZ)"
 \input{Abbreviations.tex}
-\usepackage[hidelinks]{hyperref}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
 \usepackage{setspace}
 \usepackage{etoolbox}
 \usepackage{needspace}
