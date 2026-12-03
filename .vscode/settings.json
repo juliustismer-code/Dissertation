@@ -1,29 +1,44 @@
 {
     "zenMode.centerLayout": true,
     "markdown.preview.breaks": false,
-    "editor.wordWrap": "on"
-}
-
-"latex-workshop.latex.recipes": [
-  {
-    "name": "latexmk (xelatex)",
-    "tools": ["latexmk-xelatex"]
-  }
-],
-"latex-workshop.latex.tools": [
-  {
-    "name": "latexmk-xelatex",
-    "command": "latexmk",
-    "args": [
-      "-xelatex",
-      "-interaction=nonstopmode",
-      "-synctex=1",
-      "%DOC%"
-    ]
-  }
-],
-"latex-workshop.latex.recipe.default": "latexmk (xelatex)"
-
-{
-  "latex-workshop.check.duplicatedLabels.enabled": false
+    "editor.wordWrap": "on",
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "latexmk (xelatex)",
+            "tools": ["latexmk-xelatex"]
+        }
+    ],
+    "latex-workshop.latex.tools": [
+        {
+            "name": "latexmk-xelatex",
+            "command": "latexmk",
+            "args": [
+                "-xelatex",
+                "-interaction=nonstopmode",
+                "-synctex=1",
+                "%DOC%"
+            ]
+        }
+    ],
+    "latex-workshop.latex.recipe.default": "latexmk (xelatex)",
+    "latex-workshop.check.duplicatedLabels.enabled": false,
+    "files.exclude": {
+        "**/.aux": true,
+        "**/*.aux": true,
+        "**/*.log": true,
+        "**/*.out": true,
+        "**/*.toc": true,
+        "**/*.lof": true,
+        "**/*.lot": true,
+        "**/*.bbl": true,
+        "**/*.blg": true,
+        "**/*.bcf": true,
+        "**/*.run.xml": true,
+        "**/*.fls": true,
+        "**/*.fdb_latexmk": true,
+        "**/*.synctex.gz": true,
+        "**/*.nav": true,
+        "**/*.snm": true,
+        "**/*.vrb": true
+    }
 }

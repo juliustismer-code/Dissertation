@@ -1,13 +1,13 @@
 
-\documentclass[12pt]{report}
+\documentclass[a4paper, 12pt]{report}
 \usepackage{graphicx} % Required for inserting images
 \usepackage{listings}
 \usepackage{datatool}
 \usepackage{layout}
-\usepackage{titlecaps}
-\usepackage{titlesec}
+\usepackage[a4paper]{geometry}
+\usepackage[nobottomtitles]{titlesec}
 \usepackage{url}
-\usepackage[backend=biber, sorting=none, bibstyle=numeric,]{biblatex}
+\usepackage[backend=biber, style=vancouver]{biblatex}
 \addbibresource{References/references_zotero.bib}
 \usepackage[table]{xcolor}
 \usepackage{colortbl}
@@ -48,59 +48,60 @@
 
 
 \usepackage{acro}
+\ExplSyntaxOn
+\NewAcroTemplate[list] {booktabs-longtable}
+  {
+    \AcroNeedPackage {array,longtable,booktabs}
+    \acronymsmapF
+      {
+        \AcroAddRow
+          {
+            \acrowrite {short}
+            \acroifT {alt} {/} \acrowrite {alt}
+            &
+            \acrowrite {list}
+            \acroifanyT {foreign,extra} {~(}
+            \acrowrite {foreign}
+            \acroifallT {foreign,extra} {,~}
+            \acrowrite {extra}
+            \acroifanyT {foreign,extra} {)}
+            \tabularnewline
+          }
+      }
+      { \AcroRerun }
+    \acroheading
+    \acropreamble
+    \par \noindent
+    \begin {longtable} {lL{0.7\linewidth}}
+      \toprule
+      \textbf{Abbreviation} & \textbf{Meaning} \tabularnewline
+      \midrule
+      \endfirsthead
+      \toprule
+      \textbf{Abbreviation} & \textbf{Meaning} \tabularnewline
+      \midrule
+      \endhead
+      \bottomrule
+      \endfoot
+      \AcronymTable
+    \end {longtable}
+    \addtocounter {table} {-1}
+  }
+\ExplSyntaxOff
 \acsetup{
-  make-links = false,       
+  make-links = true,       
   list/heading = chapter*,  % bzw. section* bei article
   list/name = List of Abbreviations,
-  list/template = longtable, 
+  list/template = booktabs-longtable, 
   first-style = long-short}  % beim ersten Auftreten: "Langform (KURZ)"
 \input{Abbreviations.tex}
+\usepackage[hidelinks]{hyperref}
+\usepackage{setspace}
+\usepackage{etoolbox}
+\usepackage{needspace}
+\onehalfspacing
+\AtBeginEnvironment{longtable}{\singlespacing}% Tabellen einzeilig
 
-
-\DeclareBibliographyDriver{std}{
-  \usebibmacro{bibindex}
-  \usebibmacro{begentry}
-  \usebibmacro{author/editor+others/translator+others}
-  \setunit{\labelnamepunct}\newblock
-  \usebibmacro{title}
-  \newunit\newblock
-  \usebibmacro{date}
-    \newunit\newblock
-  \usebibmacro{journal}
-  \newunit\newblock
-\usebibmacro{finentry}}
-
-\DeclareBibliographyDriver{web}{
-  \usebibmacro{bibindex}
-  \usebibmacro{begentry}
-  \usebibmacro{author/editor+others/translator+others}
-  \setunit{\labelnamepunct}\newblock
-  \usebibmacro{title}
-  \newunit\newblock
-  \usebibmacro{date}
-    \newunit\newblock
-  \usebibmacro{journal}
-  \newunit\newblock
-  \usebibmacro{url}
-\usebibmacro{finentry}}
-
-\DeclareBibliographyAlias{article}{std}
-\DeclareBibliographyAlias{book}{std}
-\DeclareBibliographyAlias{booklet}{std}
-\DeclareBibliographyAlias{collection}{std}
-\DeclareBibliographyAlias{inbook}{std}
-\DeclareBibliographyAlias{incollection}{std}
-\DeclareBibliographyAlias{inproceedings}{std}
-\DeclareBibliographyAlias{manual}{std}
-\DeclareBibliographyAlias{misc}{std}
-\DeclareBibliographyAlias{online}{web}
-\DeclareBibliographyAlias{patent}{std}
-\DeclareBibliographyAlias{periodical}{std}
-\DeclareBibliographyAlias{proceedings}{std}
-\DeclareBibliographyAlias{report}{std}
-\DeclareBibliographyAlias{thesis}{std}
-\DeclareBibliographyAlias{unpublished}{std}
-\DeclareBibliographyAlias{*}{std}
 
 
 
@@ -138,18 +139,34 @@ Vorgelegt von Julius Tismer \\ aus Wuppertal \\ 2024
 
 \clearpage
 
+\pagenumbering{roman}
+
 \tableofcontents
 
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{List of Figures}
+\listoffigures
 
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{List of Tables}
+\listoftables
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{List of Abbreviations}
+\printacronyms
+\clearpage
+\pagenumbering{arabic}
 \include{1. Introduction/Introduction.tex}
 \include{2. Materials and Methods/Materials and Methods.tex}
 \include{3. Results/Results.tex}
 \include{4. Discussion/Discussion.tex}
 \addcontentsline{toc}{chapter}{Bibliography}
-\printbibliography
+{\singlespacing\printbibliography}
 \appendix
 \include{5. Appendix/appendix.tex}
 \end{document}
 
-
+ 
 
