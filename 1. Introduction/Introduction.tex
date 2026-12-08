@@ -43,7 +43,7 @@ HAdV-G & 52\\
 
 \section{Human Adenovirus Type 5}
 
-\ac{ad5} is a non-enveloped, \ac{dsdna} virus. The virus capsid measures $\sim$95 nm and has an icosaedric shape \cite{fabryQuasiatomicModelHuman2005}. The most abundant strucural element of the capsid are 240 hexon protein trimeres. At the vertices of the virion sit 12 penton pentameres, each anchoring a fiber multimere protruding outwards from the base \cite{liuModelTrimericFiber2011}. Mutliple smaller proteins aid in stabilizing the capsid and localizing the genome to the structural multimeres. The genome has a length of 36 kbp and is organized linearly to the inside of the capsid structure \cite{chroboczekSequenceGenomeAdenovirus1992}.
+\ac{ad5} is a non-enveloped, \ac{dsdna} virus. The virus capsid measures $\sim$95 nm and has an icosaedric shape \cite{fabryQuasiatomicModelHuman2005}. The most abundant strucural element of the capsid are 240 hexon protein trimeres. At the vertices of the virion sit 12 penton pentameres, each anchoring a fiber multimere protruding outwards from the base \cite{liuModelTrimericFiber2011}. Mutliple smaller proteins aid in stabilizing the capsid and localizing the genome to the structural multimeres. The genome has a length of 36 kbp and is organized linearly to the inside of the capsid structure \cite{chroboczekSequenceGenomeAdenovirus1992}. Table \ref{tab:ad5-structural-proteins} shows the the copy numbers of each structural protein and the respective function in the virion. Figure \ref{fig:ad_structure} shows a simplified cross-section of an adenovirus virion 
 
 
 %table needs citations 
@@ -88,20 +88,35 @@ Protein $\mu$ (X)  & 100--300             \\
 
 
 \begin{figure}[ht]
-\image{WT_ad5 genome.png}
-\caption{Schematic representation of the genome of adenovirus type 5}
+    \image{Abbildung_1_structure.png}
+    \caption{Simplified adenovirus virion structure. Figure adapted from \cite{gibersonChromatinStructureAdenovirus2012}}
+    \label{fig:ad_structure}
 \end{figure}
-
-
-
 
 \section{Adenovirus Infection Cycle}
 The infection cycle of \ac{hadv} begins with the adhesion of the virion to the host cell surface. This is primarily mediated by the interaction of the viral c-terminal fiber knob domain with the cellular \ac{car} \cite{bergelsonIsolationCommonReceptor1997}. An \ac{rgd} motif in the penton base then binds to cellular  \(\alpha_v\beta_3\) and \(\alpha_v\beta_5\) integrins. Conformational changes in the integrins trigger intracellular messaging cascades including \ac{pi3k}, culminating in the formation of a clathrin-coated pit, while the shedding of fiber starts the process of capsid disassembly \cite{greberStepwiseDismantlingAdenovirus1993}. The virion then gets uptaken into a clathrin-coated vesicle that subsequently fuses with other vesicles to form an early endosome \cite{meierAdenovirusEndocytosis2004}. Low pH in early endosomes together with the membranolytic action of the adenoviral protein VI \cite{wiethoffAdenovirusProteinVI2005}, leads to virion esacpe to the cytosol. It is important to note that there are multiple mechanisms by which \ac{ad} particles can enter the cell. The classic clathrin-mediated pathway is complemented by macropinocytosis \cite{meierAdenovirusEndocytosis2004}. \textit{in vivo}, \ac{ad5} particles infect hepatocytes mediated by \ac{fx} that strongly binds to hexon. 
 \\ After endosomal escape, cellular motor protein dynein interacts with the hexon protein and the capsid with its \ac{dsdna} payload is transported to the nucleus \cite{bremnerAdenovirusTransportDirect2009}. At the \ac{npc}, the capsid binds to the CAN/Nup214 receptors. Viral hexon binds Histone H1 which then binds histone import factors Imp7 and Imp\(\beta\), leading to complete capsid dissassembly and DNA import into the nucleus \cite{trotmanImportAdenovirusDNA2001}. From there, expression and replication of the viral genome occurs. First, regulatory early genes, then, late genes encoding structural proteins are expressed. The structural proteins assemble into precursor viral particles that undergo maturation.
 
+\begin{figure}
+    \image{replication_cycle.png}
+    \caption{}
+    \label{fig:rep_cycle}
+\end{figure}
+
 \section{Adenovirus Early Genes}
 
 Upon infection of a host cell
+
+
+
+
+
+
+\begin{figure}[h!]
+\image{WT_ad5 genome.png}
+\caption{Schematic representation of the genome of adenovirus type 5}
+\end{figure}
+
 
 
 \section{Viral Vectors in Emerging Therapies}
@@ -112,7 +127,7 @@ Clinical medicine is progressively transitioning from broad, non-specific treatm
 
 \section{Adenoviral Vector Producer Cell Lines}
 As established, adenoviral vectors play an importand role in gene-therapeutic settings. Although cell-free synthesis of viral or viral-like particles is an emerging field \cite{deukerAdenoAssociatedVirus52024}, currently, adenoviral or adeno-associated vectors are produced at scale in a variety of host cells of mammalian or insect origin. Mammalian cells provide a number of benefits in comparison to insect cells including higher vector potency and benefits in post-translational modification \cite{gilesSignificantDifferencesCapsid2023}. Adenoviral vectors (Ad vectors) do not carry their native genome. Instead they have different deletetions, depending on the vector type, although all Ad vector systems curretly employed share a deletion of the early region 1 (E1) \cite{sayedahmedCurrentUseAdenovirus2019}, rendering the viral particles replication incompetent. This is a vital prerequisite for use in a patient populations, as otherwise they would be exposed to increased risk of morbidity and mortality. \\
-The Ad vector production cell lines transcomplement E1 \cite{}
+The Ad vector production cell lines transcomplement E1 
 
 \section{CRISPR Sequences and Cas Proteins}
 The CRISPR-Cas system can be described in two ways: originally, it is a bacterial defence component against foreign genetic material. After its discovery, it has been studied and employed to induce precise strand breaks in DNA, thereby facilitating genetic engineering. Its components include the growing family of \ac{cas} nucleases, which perform the strand cleavage, and the \ac{crispr} sequences. Long before the role of this system was understood, repetitive interspersed sequences were discovered in \textit{Escherichia coli} \cite{ishinoNucleotideSequenceIap1987}. The discovery of similar sequences in archaea sparked new interest in the topic, as the presence of similar sequences in phylogenetically distant organisms implies a high level of evolutionary conservation and, consequently, significant biological importance \cite{Si2005}. It was later shown that the highly variable spacer sequences represent genetic information of foreign, viral origin \cite{pourcelCRISPRElementsYersinia2005,bolotinClusteredRegularlyInterspaced2005} and are accompanied by associated Cas genes \cite{jansenIdentificationGenesThat2002}. These genes maintain and expand the \ac{crispr} loci (class I) or act as direct effector molecules in the cleavage of foreign DNA or RNA (class II) \cite{shmakovSystematicPredictionGenes2018}. At present, more than 30 different \ac{cas} genes in both classes and numerous subtypes have been described \cite{makarovaEvolutionaryClassificationCRISPR2020}. Other essential components are the \ac{crrna} and the \ac{tracrrna}. The \ac{crrna} is complementary to the targeted foreign DNA or RNA (the protospacer), is derived from the spacer region of the CRISPR locus, and has a length of approximately 20 bp \cite{brounsSmallCRISPRRNAs2008}. The \ac{tracrrna} is important for the maturation of the \ac{crrna} and for assembly of the final functional effector ribonucleoprotein complex consisting of the \ac{cas} protein and associated RNAs \cite{deltchevaCRISPRRNAMaturation2011}. Additionally, the protospacer must be adjacent to a \ac{pam}, whose sequence varies depending on the Cas type and class. The \acp{pam} are not integrated into the spacer sequences but are recognised by the Cas proteins. For example, Cas9 from \textit{Streptococcus pyogenes} requires an NGG PAM sequence directly downstream of the crRNA binding site and cleaves three base pairs upstream of the PAM. Because crRNA and tracrRNA are separate molecules, they were subsequently combined into a single \ac{sgrna} to facilitate application of the system \textit{in vitro} \cite{jinekProgrammableDualRNAguidedDNA2012}.
@@ -127,6 +142,6 @@ First proposed in 1976 by Skinner et al. \cite{skinnerTransformationPrimaryHamst
 
 \section{The Aims of this Thesis}
 
-
+This Thesis has the aim of generating a stable E1-knockout HEK derived cell line. This aim has three main components. First, the location and sequence of the E1-region in our HEK293 cells will be confirmed. 
 
 
